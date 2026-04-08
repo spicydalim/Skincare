@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Skin Routine">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<title>Skin Routine</title>
+<style>
+:root {
+  --bg:       #ffffff;
+  --bg2:      #f5f4f1;
+  --bg3:      #eceae4;
+  --tx1:      #1a1a1a;
+  --tx2:      #666666;
+  --tx3:      #999999;
+  --bd1:      rgba(0,0,0,0.25);
+  --bd2:      rgba(0,0,0,0.15);
+  --bd3:      rgba(0,0,0,0.08);
+  --info-bg:  #e6f1fb; --info-tx:  #185fa5; --info-bd:  #378add;
+  --succ-bg:  #eaf3de; --succ-tx:  #3b6d11; --succ-bd:  #639922;
+  --warn-bg:  #faeeda; --warn-tx:  #7a470a; --warn-bd:  #ba7517;
+  --dang-bg:  #fcebeb; --dang-tx:  #a32d2d; --dang-bd:  #e24b4a;
+  --br-md:    8px;
+  --br-lg:    12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:       #111111;
+    --bg2:      #1e1e1e;
+    --bg3:      #2a2a2a;
+    --tx1:      #f0f0f0;
+    --tx2:      #a0a0a0;
+    --tx3:      #606060;
+    --bd1:      rgba(255,255,255,0.3);
+    --bd2:      rgba(255,255,255,0.15);
+    --bd3:      rgba(255,255,255,0.07);
+    --info-bg:  #042c53; --info-tx:  #85b7eb; --info-bd:  #185fa5;
+    --succ-bg:  #173404; --succ-tx:  #97c459; --succ-bd:  #3b6d11;
+    --warn-bg:  #412402; --warn-tx:  #ef9f27; --warn-bd:  #ba7517;
+    --dang-bg:  #501313; --dang-tx:  #f09595; --dang-bd:  #a32d2d;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+  background:var(--bg);color:var(--tx1);
+  padding-top:calc(var(--safe-top) + 16px);
+  padding-bottom:calc(var(--safe-bot) + 24px);
+  padding-left:16px;padding-right:16px;
+  min-height:100dvh;
+}
+h1{font-size:18px;font-weight:600;margin:0 0 18px;color:var(--tx1)}
+h1 span{font-size:13px;font-weight:400;color:var(--tx2);display:block;margin-top:3px}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dtab,.aptab{
+  border:0.5px solid var(--bd2);border-radius:var(--br-md);
+  padding:6px 13px;font-size:14px;cursor:pointer;
+  background:transparent;color:var(--tx2);font-family:inherit;
+}
+.dtab.on,.aptab.on{
+  background:var(--bg2);color:var(--tx1);font-weight:500;border-color:var(--bd1);
+}
+.aptabs{display:flex;gap:6px;margin-bottom:14px}
+.badge{
+  display:inline-block;font-size:12px;font-weight:500;
+  padding:4px 12px;border-radius:var(--br-md);margin-bottom:16px;
+}
+.srow{display:flex;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--bd3)}
+.srow:last-child{border-bottom:none}
+.snum{min-width:18px;font-size:12px;color:var(--tx3);padding-top:3px;flex-shrink:0;text-align:right}
+.sbar{width:3px;border-radius:2px;flex-shrink:0}
+.sinfo{flex:1}
+.sname{font-size:15px;color:var(--tx1);line-height:1.4}
+.snote{font-size:12px;color:var(--tx2);margin-top:3px;line-height:1.45}
+.catbadge{
+  display:inline-block;font-size:10px;padding:1px 7px;
+  border-radius:99px;margin-left:7px;vertical-align:middle;font-weight:500;
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:14px;border-top:0.5px solid var(--bd3)}
+.leg{font-size:11px;padding:2px 9px;border-radius:99px}
+.footer{
+  font-size:12px;color:var(--tx2);margin-top:14px;padding-top:12px;
+  border-top:0.5px solid var(--bd3);line-height:1.65;
+}
+.footer b{color:var(--tx1);font-weight:500}
+</style>
+</head>
+<body>
+
+<h1>Skin routine <span>tap a day · toggle AM / PM</span></h1>
+
+<div class="dtabs" id="dtabs"></div>
+<div class="aptabs" id="aptabs"></div>
+<div id="badge"></div>
+<div id="steps"></div>
+<div class="legend" id="legend"></div>
+<div class="footer">
+  <b>Midday:</b> reapply SPF with Biore UV Aqua Rich Mist whenever going outdoors.<br>
+  <b>Cotton pads:</b> use Pyunkang Yul pads with Rice Toner and the Kojic Resurfacing Toner.<br>
+  <b>Sensitive day?</b> Skip the AM brightening active — toner → hydration → SPF is always enough.
+</div>
+
+<script>
+const CAT={
+  cl:{bar:'var(--bd2)',     bg:'var(--bg2)',      fg:'var(--tx2)',     lbl:'cleanse'},
+  dev:{bar:'var(--warn-bd)',bg:'var(--warn-bg)',  fg:'var(--warn-tx)', lbl:'device'},
+  tr: {bar:'var(--dang-bd)',bg:'var(--dang-bg)',  fg:'var(--dang-tx)', lbl:'tretinoin'},
+  ex: {bar:'var(--warn-bd)',bg:'var(--warn-bg)',  fg:'var(--warn-tx)', lbl:'exfoliant'},
+  br: {bar:'var(--info-bd)',bg:'var(--info-bg)',  fg:'var(--info-tx)', lbl:'brightening'},
+  hy: {bar:'var(--succ-bd)',bg:'var(--succ-bg)',  fg:'var(--succ-tx)', lbl:'hydration'},
+  ba: {bar:'var(--succ-bd)',bg:'var(--succ-bg)',  fg:'var(--succ-tx)', lbl:'barrier'},
+  sp: {bar:'var(--succ-bd)',bg:'var(--succ-bg)',  fg:'var(--succ-tx)', lbl:'SPF'},
+  lp: {bar:'var(--bd2)',    bg:'var(--bg2)',      fg:'var(--tx2)',     lbl:'lip'},
+  tx: {bar:'var(--info-bd)',bg:'var(--info-bg)',  fg:'var(--info-tx)', lbl:'treatment'},
+  ey: {bar:'var(--bd2)',    bg:'var(--bg2)',      fg:'var(--tx2)',     lbl:'eye'},
+};
+const PB={
+  tr: {bg:'var(--dang-bg)',fg:'var(--dang-tx)',pfx:'★ '},
+  dev:{bg:'var(--warn-bg)',fg:'var(--warn-tx)',pfx:'★ '},
+  ex: {bg:'var(--warn-bg)',fg:'var(--warn-tx)',pfx:''},
+  norm:{bg:'var(--bg2)',   fg:'var(--tx2)',    pfx:''},
+};
+
+const F =['cl','Anua Heartleaf Cleansing Foam','gentle AM cleanse'];
+const DP=['cl','beplain Oil → Anua Foam','massage oil onto dry face first · then foam over wet skin'];
+const RT=['hy',"I'm From Rice Toner",'pat in with hands or Pyunkang Yul cotton pad'];
+const DA=['hy',"d'Alba White Truffle Spray Serum",'mist from 20cm · every AM'];
+const TO=['hy','Torriden Dive In Serum',''];
+const CE=['hy','Anua 7 Rice Ceramide Barrier Serum',''];
+const PD=['hy','VT PDRN Essence',''];
+const SQ=['ba','S.NATURE Aqua Squalane Cream',''];
+const AE=['ba','AESTURA Ato Barrier 365 Cream','apply a generous layer to lock in the tret'];
+const TR=['tr','TRETINOIN','pea-sized amount · wait 20–30 min after prior step · no actives tonight'];
+const LE=['dev','Dr Dennis Gross LED Mask','on clean dry face · before any product · 3–5 min per zone'];
+const AR=['dev','AGE-R Booster','apply Torriden Dive In Serum first · use booster device to push it in'];
+const EY=['ey','AXIS-Y Vegan Collagen Eye Serum','tap gently around orbital bone only'];
+const SP=['sp','Beauty of Joseon Relief Sun','last AM step before makeup'];
+const LP=['lp','Lip balm','Round Lab Birch Juice or Vaseline Lip Gel'];
+const TA=['br','Cos De BAHA Tranexamic Acid Serum',''];
+const PA=['br','Purito Azelaic Acid 10 + Kojic Serum','AM use only — SPF is non-negotiable after this'];
+const KN=['br','medicube Kojic + Niacinamide Serum',''];
+
+const R={
+  Mon:{am:[F,RT,TA,DA,TO,EY,SP,LP],         pm:[DP,RT,PD,EY,TR,AE,LP],         albl:'Brightening AM',          plbl:'Tretinoin night',          pt:'tr'},
+  Tue:{am:[F,RT,PA,DA,CE,EY,SP,LP],         pm:[DP,LE,['ex','medicube Kojic Resurfacing Toner','apply with Pyunkang Yul cotton pad · acts as your toner step'],['br','COSRX Alpha-Arbutin Serum',''],TO,SQ,EY,LP], albl:'Azelaic AM', plbl:'LED + brightening night', pt:'dev'},
+  Wed:{am:[F,RT,KN,DA,PD,EY,SP,LP],         pm:[DP,RT,CE,EY,TR,AE,LP],         albl:'Kojic + niacinamide AM',  plbl:'Tretinoin night',          pt:'tr'},
+  Thu:{am:[F,RT,TA,DA,TO,EY,SP,LP],         pm:[DP,LE,['ex','NINELESS 5% Mandelic Acid Serum','go slowly if new to mandelic · 1–2 pumps max'],CE,SQ,EY,LP], albl:'Brightening AM', plbl:'LED + exfoliant night', pt:'dev'},
+  Fri:{am:[F,RT,PA,DA,PD,EY,SP,LP],         pm:[DP,RT,TO,EY,TR,AE,LP],         albl:'Azelaic AM',              plbl:'Tretinoin night',          pt:'tr'},
+  Sat:{am:[F,LE,RT,KN,DA,CE,EY,SP,LP],      pm:[DP,['ex','medicube Zero Pore Pads 2.0','swipe gently · no rinse · replaces your toner step'],PD,TO,SQ,EY,LP], albl:'LED + kojic AM', plbl:'Exfoliant night', pt:'ex'},
+  Sun:{am:[F,LE,RT,TA,DA,PD,EY,SP,LP],      pm:[DP,RT,AR,['tx','Torriden Dive In Sheet Mask','leave on 20 min · skin recovery day'],SQ,EY,LP], albl:'LED + brightening AM', plbl:'Booster + recovery night', pt:'dev'},
+};
+
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today=DAYS[new Date().getDay()===0?6:new Date().getDay()-1];
+let day=today, ampm=new Date().getHours()<18?'am':'pm';
+
+function render(){
+  document.getElementById('dtabs').innerHTML=DAYS.map(d=>`<button class="dtab${d===day?' on':''}" onclick="setDay('${d}')">${d}</button>`).join('');
+  document.getElementById('aptabs').innerHTML=['am','pm'].map(s=>`<button class="aptab${s===ampm?' on':''}" onclick="setAP('${s}')">${s.toUpperCase()}</button>`).join('');
+  const dd=R[day],isAM=ampm==='am';
+  const lbl=isAM?dd.albl:dd.plbl;
+  const bt=isAM?PB.norm:PB[dd.pt]||PB.norm;
+  document.getElementById('badge').innerHTML=`<span class="badge" style="background:${bt.bg};color:${bt.fg}">${bt.pfx}${lbl}</span>`;
+  const steps=isAM?dd.am:dd.pm;
+  document.getElementById('steps').innerHTML=steps.map((s,i)=>{
+    const c=CAT[s[0]];
+    return `<div class="srow">
+      <span class="snum">${i+1}</span>
+      <span class="sbar" style="background:${c.bar}"></span>
+      <div class="sinfo">
+        <div class="sname">${s[1]}<span class="catbadge" style="background:${c.bg};color:${c.fg}">${c.lbl}</span></div>
+        ${s[2]?`<div class="snote">${s[2]}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  const seen=new Set(),cats=[];
+  steps.forEach(s=>{if(!seen.has(s[0])){seen.add(s[0]);cats.push(s[0]);}});
+  document.getElementById('legend').innerHTML=cats.map(k=>{const c=CAT[k];return`<span class="leg" style="background:${c.bg};color:${c.fg}">${c.lbl}</span>`;}).join('');
+}
+function setDay(d){day=d;render();}
+function setAP(s){ampm=s;render();}
+render();
+</script>
+</body>
+</html>
